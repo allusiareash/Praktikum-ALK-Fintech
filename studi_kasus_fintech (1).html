@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Studi Kasus Akuntansi Fintech – PT. Dana Digital Nusantara</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Arial,sans-serif;background:#f0f4f8;color:#1a2332;font-size:15px;line-height:1.65}
+.container{max-width:900px;margin:0 auto;padding:24px 16px 60px}
+.cover{background:#fff;border-radius:16px;border:1px solid #d1dce8;padding:40px 36px;margin-bottom:24px;text-align:center}
+.cover-badge{display:inline-block;background:#1F4E79;color:#fff;font-size:12px;font-weight:600;letter-spacing:1px;padding:5px 16px;border-radius:20px;margin-bottom:18px}
+.cover h1{font-size:26px;font-weight:700;color:#1F4E79;margin-bottom:6px}
+.cover h2{font-size:17px;font-weight:500;color:#2E75B6;margin-bottom:20px}
+.cover-meta{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:20px 0}
+.meta-card{background:#f0f4f8;border-radius:10px;padding:12px 8px;font-size:13px}
+.meta-card .label{color:#5a7a99;font-size:11px;font-weight:600;letter-spacing:.5px;margin-bottom:4px}
+.meta-card .val{font-weight:700;color:#1F4E79;font-size:15px}
+.card{background:#fff;border-radius:14px;border:1px solid #d1dce8;padding:28px 32px;margin-bottom:20px}
+.card-header{display:flex;align-items:center;gap:12px;margin-bottom:20px;padding-bottom:14px;border-bottom:2px solid #e8f0f8}
+.card-num{background:#1F4E79;color:#fff;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0}
+.card-title{font-size:16px;font-weight:700;color:#1F4E79}
+.card-sub{font-size:13px;color:#5a7a99;margin-top:2px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:14px}
+.form-group label{display:block;font-size:12px;font-weight:600;color:#5a7a99;letter-spacing:.4px;margin-bottom:6px}
+.form-group input{width:100%;padding:10px 13px;border:1.5px solid #ccd8e8;border-radius:8px;font-size:14px;background:#fafcff;transition:border .2s}
+.form-group input:focus{outline:none;border-color:#2E75B6;background:#fff}
+.form-group input:disabled{background:#f0f4f8;color:#7a96b0;cursor:not-allowed}
+.timer-bar{position:sticky;top:0;z-index:100;background:#1F4E79;color:#fff;padding:12px 24px;border-radius:0 0 12px 12px;display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;box-shadow:0 4px 16px rgba(31,78,121,.3)}
+.timer-bar .t-label{font-size:12px;opacity:.75;letter-spacing:.5px}
+.timer-bar .t-time{font-size:22px;font-weight:700;font-family:'Courier New',monospace;letter-spacing:2px}
+.t-warn{color:#FFD700!important}
+.t-danger{color:#FF6B6B!important}
+.timer-progress{height:4px;background:rgba(255,255,255,.2);border-radius:2px;margin-top:6px;overflow:hidden}
+.timer-fill{height:100%;background:#4FC3F7;border-radius:2px;transition:width 1s linear}
+.section-title{font-size:18px;font-weight:700;color:#1F4E79;margin:28px 0 16px;padding-left:14px;border-left:4px solid #2E75B6}
+.infobox{background:#EBF5FF;border-left:4px solid #2E75B6;border-radius:0 8px 8px 0;padding:14px 18px;margin:14px 0;font-size:13.5px;color:#1a3a5c;line-height:1.7}
+.infobox.warning{background:#FFF8E1;border-left-color:#F59E0B;color:#78350f}
+.infobox.success{background:#E8F5E9;border-left-color:#16A34A;color:#14532d}
+.infobox.danger{background:#FEF2F2;border-left-color:#DC2626;color:#7f1d1d}
+.tbl{width:100%;border-collapse:collapse;font-size:13px;margin:12px 0}
+.tbl th{background:#1F4E79;color:#fff;padding:9px 12px;text-align:left;font-weight:600;font-size:12px}
+.tbl td{padding:8px 12px;border-bottom:1px solid #e8f0f8}
+.tbl tr:nth-child(even) td{background:#F0F6FC}
+.tbl tr:last-child td{font-weight:700;background:#e0eaf5}
+.question{background:#fff;border:1px solid #d1dce8;border-radius:12px;padding:22px 26px;margin-bottom:18px}
+.q-header{display:flex;align-items:flex-start;gap:14px;margin-bottom:16px}
+.q-num{background:#2E75B6;color:#fff;min-width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+.q-text{font-size:14px;color:#1a2332;line-height:1.7}
+.q-points{font-size:12px;color:#2E75B6;font-weight:600;margin-top:4px}
+.answer-area{margin-top:10px}
+.answer-area textarea{width:100%;min-height:120px;padding:12px 14px;border:1.5px solid #ccd8e8;border-radius:8px;font-size:13.5px;font-family:inherit;line-height:1.7;resize:vertical;background:#fafcff;transition:border .2s}
+.answer-area textarea:focus{outline:none;border-color:#2E75B6;background:#fff}
+.answer-area textarea:disabled{cursor:not-allowed;resize:none}
+.answer-area textarea.ans-correct{border-color:#16A34A!important;background:#f0fdf4!important;color:#14532d}
+.answer-area textarea.ans-partial{border-color:#F59E0B!important;background:#FFFBEB!important;color:#78350f}
+.answer-area textarea.ans-wrong{border-color:#DC2626!important;background:#FEF2F2!important;color:#7f1d1d}
+.verdict{display:none;margin-top:8px;padding:8px 14px;border-radius:7px;font-size:13px;font-weight:600;align-items:center;gap:8px}
+.verdict.show{display:flex}
+.verdict.v-correct{background:#DCFCE7;color:#15803d;border:1px solid #86EFAC}
+.verdict.v-partial{background:#FEF9C3;color:#854d0e;border:1px solid #FDE047}
+.verdict.v-wrong{background:#FEE2E2;color:#991b1b;border:1px solid #FCA5A5}
+.key-answer{margin-top:10px;background:#E8F5E9;border:1px solid #86EFAC;border-radius:8px;padding:14px 16px;font-size:13px;color:#14532d;display:none}
+.key-answer.show{display:block}
+.key-answer .key-label{font-weight:700;font-size:12px;letter-spacing:.5px;color:#15803d;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.btn{padding:12px 28px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;border:none;transition:all .2s;display:inline-flex;align-items:center;gap:8px}
+.btn-primary{background:#1F4E79;color:#fff}
+.btn-primary:hover{background:#163a5c}
+.btn-primary:disabled{background:#8babc8;cursor:not-allowed}
+.btn-success{background:#16A34A;color:#fff}
+.btn-success:hover{background:#138a3e}
+.btn-success:disabled{background:#86EFAC;color:#fff;cursor:not-allowed}
+.btn-pdf{background:#7C3AED;color:#fff}
+.btn-pdf:hover{background:#6d28d9}
+.btn-group{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:28px 0}
+.score-panel{background:#fff;border-radius:16px;border:2px solid #2E75B6;padding:32px;margin-top:24px;text-align:center;display:none}
+.score-panel.show{display:block}
+.score-big{font-size:56px;font-weight:800;color:#1F4E79;line-height:1}
+.score-sub{font-size:18px;color:#2E75B6;font-weight:600;margin:4px 0}
+.score-label{font-size:15px;color:#5a7a99;margin:8px 0 20px}
+.score-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}
+.score-item{background:#f0f4f8;border-radius:10px;padding:14px;font-size:13px}
+.score-item .s-val{font-size:20px;font-weight:700;color:#1F4E79}
+.score-item .s-lbl{color:#5a7a99;margin-top:4px;font-size:12px}
+.score-bar-wrap{margin:20px 0}
+.score-bar-wrap .bar-label{font-size:13px;color:#5a7a99;margin-bottom:6px;display:flex;justify-content:space-between}
+.score-bar{background:#e8f0f8;border-radius:20px;height:14px;overflow:hidden}
+.score-bar-fill{height:100%;border-radius:20px;transition:width 1s ease}
+.locked-notice{background:#FFF8E1;border:1.5px solid #F59E0B;border-radius:10px;padding:18px 22px;margin-bottom:20px;display:none;align-items:center;gap:14px}
+.locked-notice.show{display:flex}
+.progress-bar{background:#e8f0f8;border-radius:20px;height:8px;overflow:hidden;margin:6px 0}
+.progress-fill{height:100%;background:linear-gradient(90deg,#2E75B6,#16A34A);border-radius:20px;transition:width .4s}
+</style>
+</head>
+<body>
+
+<div id="lockedNotice" class="locked-notice">
+  <span style="font-size:28px">🔒</span>
+  <div>
+    <strong>Ujian sudah dikerjakan sebelumnya.</strong><br>
+    <span style="font-size:13px;color:#78350f">Anda hanya dapat mengerjakan ujian ini <u>satu kali</u>. Hasil dan nilai pengerjaan sebelumnya ditampilkan di bawah.</span>
+  </div>
+</div>
+
+<div id="app">
+
+<div class="cover">
+  <div class="cover-badge">STUDI KASUS AKUNTANSI</div>
+  <h1>PT. Dana Digital Nusantara</h1>
+  <h2>Lembaga Keuangan Non-Bank – Fintech P2P Lending &amp; BNPL</h2>
+  <div class="cover-meta">
+    <div class="meta-card"><div class="label">WAKTU</div><div class="val">90 Menit</div></div>
+    <div class="meta-card"><div class="label">TOTAL POIN</div><div class="val">100 Poin</div></div>
+    <div class="meta-card"><div class="label">TAHUN BUKU</div><div class="val">2024</div></div>
+  </div>
+  <div class="infobox warning" style="text-align:left;margin-top:16px">
+    ⚠️ <strong>Perhatian:</strong> Ujian ini hanya dapat dikerjakan <strong>satu kali</strong>. Setelah dikumpulkan, jawaban tidak dapat diubah. Timer berjalan otomatis setelah memulai. Jawaban dievaluasi otomatis berdasarkan kata kunci penting — tulis jawaban selengkap mungkin.
+  </div>
+</div>
+
+<!-- IDENTITY -->
+<div class="card" id="identityCard">
+  <div class="card-header">
+    <div class="card-num">★</div>
+    <div><div class="card-title">Identitas Mahasiswa</div><div class="card-sub">Isi dengan lengkap sebelum memulai ujian</div></div>
+  </div>
+  <div class="form-row">
+    <div class="form-group"><label>NAMA LENGKAP *</label><input type="text" id="f_nama" placeholder="Nama sesuai kartu mahasiswa"/></div>
+    <div class="form-group"><label>NIM *</label><input type="text" id="f_nim" placeholder="Nomor Induk Mahasiswa"/></div>
+  </div>
+  <div class="form-row">
+    <div class="form-group"><label>PROGRAM STUDI *</label><input type="text" id="f_prodi" placeholder="Contoh: Akuntansi S1"/></div>
+    <div class="form-group"><label>KELAS *</label><input type="text" id="f_kelas" placeholder="Contoh: AK-4A"/></div>
+  </div>
+  <div class="form-row">
+    <div class="form-group"><label>DOSEN PENGAMPU *</label><input type="text" id="f_dosen" placeholder="Nama dosen"/></div>
+    <div class="form-group"><label>TANGGAL PENGERJAAN</label><input type="text" id="f_tanggal" readonly style="background:#f0f4f8;color:#5a7a99"/></div>
+  </div>
+  <div class="btn-group" style="margin-top:8px">
+    <button class="btn btn-primary" onclick="startExam()">▶ Mulai Ujian</button>
+  </div>
+</div>
+
+<!-- EXAM -->
+<div id="examContent" style="display:none">
+
+<div class="timer-bar" id="timerBar">
+  <div>
+    <div class="t-label">⏱ SISA WAKTU</div>
+    <div class="t-time" id="timerDisplay">90:00</div>
+  </div>
+  <div style="flex:1;margin:0 20px">
+    <div class="t-label" id="progressText">0 / 16 soal diisi</div>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+    <div class="timer-progress"><div class="timer-fill" id="timerFill" style="width:100%"></div></div>
+  </div>
+  <div style="text-align:right">
+    <div class="t-label">NILAI SEMENTARA</div>
+    <div style="font-size:18px;font-weight:700" id="liveScore">– / 100</div>
+  </div>
+</div>
+
+<div class="section-title">A. Latar Belakang Kasus</div>
+<div class="card">
+  <p style="margin-bottom:12px">PT. Dana Digital Nusantara adalah lembaga keuangan non-bank bergerak di bidang <strong>pembiayaan digital</strong> dengan dua lini bisnis: <strong>P2P Lending</strong> dan <strong>BNPL</strong>. Terdaftar OJK (POJK No. 10/POJK.05/2022). Semua angka dalam <strong>Rp juta</strong>.</p>
+  <p style="font-weight:700;color:#1F4E79;margin-bottom:10px">Neraca Awal – 1 Januari 2024 (Rp juta)</p>
+  <table class="tbl">
+    <thead><tr><th>Akun</th><th>Debet</th><th>Kredit</th></tr></thead>
+    <tbody>
+      <tr><td>Kas dan Setara Kas</td><td>12.500</td><td>–</td></tr>
+      <tr><td>Rekening Escrow P2P</td><td>45.000</td><td>–</td></tr>
+      <tr><td>Piutang Pembiayaan BNPL</td><td>87.500</td><td>–</td></tr>
+      <tr><td>CKPN – Piutang BNPL</td><td>–</td><td>(3.200)</td></tr>
+      <tr><td>Pinjaman P2P (Neto)</td><td>125.000</td><td>–</td></tr>
+      <tr><td>Aset Hak-Guna (RoU)</td><td>8.400</td><td>–</td></tr>
+      <tr><td>Perangkat Lunak &amp; Platform Digital</td><td>15.000</td><td>–</td></tr>
+      <tr><td>Akumulasi Amortisasi Perangkat Lunak</td><td>–</td><td>(6.000)</td></tr>
+      <tr><td>Aset Pajak Tangguhan</td><td>1.850</td><td>–</td></tr>
+      <tr><td>Aset Lain-lain</td><td>2.750</td><td>–</td></tr>
+      <tr><td><strong>TOTAL ASET</strong></td><td><strong>298.000</strong></td><td>–</td></tr>
+      <tr><td>Dana Pihak Ketiga – Lender P2P</td><td>–</td><td>120.000</td></tr>
+      <tr><td>Utang Bank Jangka Pendek</td><td>–</td><td>35.000</td></tr>
+      <tr><td>Liabilitas Imbalan Pasca Kerja</td><td>–</td><td>4.200</td></tr>
+      <tr><td>Utang Sewa (Lease Liability)</td><td>–</td><td>8.600</td></tr>
+      <tr><td>Utang Pajak &amp; Liabilitas Lain</td><td>–</td><td>4.200</td></tr>
+      <tr><td>Modal &amp; Ekuitas</td><td>–</td><td>126.000</td></tr>
+      <tr><td><strong>TOTAL LIABILITAS &amp; EKUITAS</strong></td><td>–</td><td><strong>298.000</strong></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="section-title">B. Transaksi Selama Tahun 2024</div>
+
+<div class="card"><div class="card-header"><div class="card-num">T1</div><div><div class="card-title">Penyaluran Dana Escrow P2P – Februari 2024</div></div></div>
+<div class="infobox">Pendanaan batch ke-7 senilai <strong>Rp 28.500 juta</strong> dari 1.250 lender. Bunga borrower 18% p.a., imbal hasil lender 12% p.a. (selisih 6% = fee Perseroan). Biaya provisi dari borrower: <strong>1,5% dari pokok</strong>.</div></div>
+
+<div class="card"><div class="card-header"><div class="card-num">T2</div><div><div class="card-title">Kredit Bermasalah &amp; CKPN – 30 Juni 2024</div></div></div>
+<div class="infobox">45 borrower NPL (&gt;90 hari), outstanding <strong>Rp 6.750 juta</strong>, recoverable amount <strong>Rp 2.025 juta</strong>. Portofolio Stage 1: exposure <strong>Rp 118.250 juta</strong>, PD 0,8%, LGD 35%.</div></div>
+
+<div class="card"><div class="card-header"><div class="card-num">T3</div><div><div class="card-title">Pendapatan BNPL</div></div></div>
+<div class="infobox">Total BNPL <strong>Rp 235.000 juta</strong>. 78% = BNPL 0% (merchant subsidi 2,5%); 22% = berbunga flat 1,2%/bulan tenor 6 bulan. CAC Rp 850/nasabah × 180.000 nasabah baru.</div></div>
+
+<div class="card"><div class="card-header"><div class="card-num">T4</div><div><div class="card-title">Write-off &amp; Recovery BNPL</div></div></div>
+<div class="infobox">Write-off piutang &gt;180 hari: <strong>Rp 4.200 juta</strong> (CKPN tersedia Rp 3.780 juta). Recovery piutang hapus buku (dari 2023): <strong>Rp 680 juta</strong> diterima Oktober 2024.</div></div>
+
+<div class="card"><div class="card-header"><div class="card-num">T5</div><div><div class="card-title">Obligasi Konversi – 1 Maret 2024</div></div></div>
+<div class="infobox">Nominal <strong>Rp 75.000 juta</strong>, tenor 3 tahun, kupon 8% p.a. semi-tahunan. Harga konversi Rp 50.000/lembar. Diskonto pasar: <strong>11% p.a.</strong> Biaya emisi: <strong>Rp 562 juta</strong>.</div></div>
+
+<div class="card"><div class="card-header"><div class="card-num">T6</div><div><div class="card-title">Kredit Revolving &amp; Interest Rate Swap</div></div></div>
+<div class="infobox">Fasilitas baru Rp 50.000 juta (JIBOR 6,25% + 250bps). Arrangement fee Rp 375 juta. Outstanding akhir tahun Rp 42.000 juta. IRS: terima floating, bayar fixed 9%, notional Rp 42.000 juta. Nilai wajar IRS 31 Des 2024: <strong>positif Rp 420 juta</strong>.</div></div>
+
+<div class="card"><div class="card-header"><div class="card-num">T7</div><div><div class="card-title">Sewa Kantor – 1 Juli 2024 (PSAK 73)</div></div></div>
+<div class="infobox">Kontrak sewa 5 tahun, <strong>Rp 1.200 juta/tahun</strong> dibayar di muka awal tahun. Incremental borrowing rate: <strong>9,5% p.a.</strong></div>
+<table class="tbl" style="margin-top:10px;max-width:280px">
+  <thead><tr><th>n</th><th>Diskonto 9,5%</th></tr></thead>
+  <tbody><tr><td>1</td><td>0,9132</td></tr><tr><td>2</td><td>0,8342</td></tr><tr><td>3</td><td>0,7617</td></tr><tr><td>4</td><td>0,6956</td></tr><tr><td>5</td><td>0,6352</td></tr></tbody>
+</table></div>
+
+<div class="card"><div class="card-header"><div class="card-num">T8</div><div><div class="card-title">Program ESOP – 1 Januari 2024 (PSAK 53)</div></div></div>
+<div class="infobox">50 karyawan kunci, 1.000 lembar opsi/orang. Harga exercise Rp 90.000/lembar. Vesting period 3 tahun (cliff). Nilai wajar opsi (Black-Scholes): <strong>Rp 15.500/lembar</strong>. 3 karyawan mengundurkan diri. Estimasi total forfeiture: <strong>12%</strong>.</div></div>
+
+<div class="card"><div class="card-header"><div class="card-num">T9</div><div><div class="card-title">Imbalan Pasca Kerja – PSAK 24</div></div></div>
+<div class="infobox">PV DBO awal: Rp 4.200 jt. Current Service Cost: Rp 820 jt. Discount rate 7,5% (Interest Cost Rp 315 jt). Actuarial Loss: Rp 280 jt. Benefit paid: Rp 195 jt. PV DBO akhir: <strong>Rp 5.420 jt</strong>.</div></div>
+
+<div class="card"><div class="card-header"><div class="card-num">T10</div><div><div class="card-title">Pajak Kini &amp; Tangguhan – PSAK 46</div></div></div>
+<div class="infobox">Laba sebelum pajak komersial: <strong>Rp 28.750 juta</strong>. Beda temporer: CKPN Rp 3.200 jt; sewa PSAK 73 Rp 480 jt; imbalan pasca kerja Rp 625 jt. Beda permanen: ESOP Rp 387 jt. Pendapatan bunga PPh final 15%: Rp 2.400 jt. Tarif PPh Badan: 22%.</div></div>
+
+<div class="section-title">C. Pertanyaan &amp; Jawaban</div>
+<div class="infobox warning">📌 <strong>Petunjuk Penilaian Otomatis:</strong> Setiap jawaban dievaluasi berdasarkan <strong>kata kunci penting</strong>. Sertakan angka hasil perhitungan, nama akun jurnal, dan referensi PSAK yang relevan untuk mendapatkan nilai penuh. Jawaban yang hanya berisi perkiraan tanpa perhitungan akan dinilai sebagian (parsial).</div>
+
+<!-- Q1 -->
+<div class="question" id="qblock1">
+  <div class="q-header"><div class="q-num">S1</div><div>
+    <div class="q-text"><strong>SOAL 1a – Jurnal Escrow P2P (T1)</strong><br>Buat jurnal saat dana lender masuk ke rekening escrow dan saat disalurkan ke borrower. Apakah dana lender merupakan liabilitas? Catat pengakuan fee provisi 1,5% (= Rp 427,5 juta).</div>
+    <div class="q-points">5 Poin</div>
+  </div></div>
+  <div class="answer-area">
+    <textarea id="a1" placeholder="Tulis jurnal debet/kredit, nama akun, dan penjelasan PSAK..."></textarea>
+    <div class="verdict" id="v1"></div>
+    <div class="key-answer" id="k1">
+      <div class="key-label">✅ KUNCI JAWABAN</div>
+      <strong>Saat dana masuk dari lender:</strong><br>
+      Dr. Kas/Rekening Escrow &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Rp 28.500 juta<br>
+      &nbsp;&nbsp;&nbsp; Cr. Dana Pihak Ketiga – Lender P2P &nbsp;&nbsp;&nbsp;&nbsp; Rp 28.500 juta<br><br>
+      <strong>Saat disalurkan ke borrower:</strong><br>
+      Dr. Pinjaman Yang Diberikan – P2P &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Rp 28.500 juta<br>
+      &nbsp;&nbsp;&nbsp; Cr. Kas/Rekening Escrow &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Rp 28.500 juta<br><br>
+      <strong>Pengakuan provisi (1,5% × 28.500 = Rp 427,5 juta):</strong><br>
+      Dr. Kas &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Rp 427,5 juta<br>
+      &nbsp;&nbsp;&nbsp; Cr. Pendapatan Provisi (EIM) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Rp 427,5 juta<br><br>
+      ✔ Dana lender = <strong>liabilitas</strong> Perseroan (PSAK 71). Provisi diakui menggunakan EIM (PSAK 72), bukan sekaligus.
+    </div>
+  </div>
+</div>
+
+<!-- Q2 -->
+<div class="question" id="qblock2">
+  <div class="q-header"><div class="q-num">S2</div><div>
+    <div class="q-text"><strong>SOAL 1b – Write-off &amp; Recovery (T4)</strong><br>Jurnal write-off piutang BNPL Rp 4.200 juta (CKPN tersedia Rp 3.780 juta) dan jurnal recovery Rp 680 juta. Apakah recovery masuk pendapatan atau mengurangi CKPN?</div>
+    <div class="q-points">5 Poin</div>
+  </div></div>
+  <div class="answer-area">
+    <textarea id="a2" placeholder="Jurnal write-off dan recovery, serta penjelasan perlakuan recovery..."></textarea>
+    <div class="verdict" id="v2"></div>
+    <div class="key-answer" id="k2">
+      <div class="key-label">✅ KUNCI JAWABAN</div>
+      <strong>(a) Write-off:</strong><br>
+      Dr. CKPN – Piutang BNPL &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Rp 3.780 juta<br>
+      Dr. Beban Kerugian Piutang &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Rp 420 juta<br>
+      &nbsp;&nbsp;&nbsp; Cr. Piutang BNPL &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Rp 4.200 juta<br><br>
+      <strong>(b) Recovery Rp 680 juta:</strong><br>
+      Dr. Kas &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Rp 680 juta<br>
+      &nbsp;&nbsp;&nbsp; Cr. Pendapatan Recovery Piutang &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Rp 680 juta<br><br>
+      ✔ Recovery diakui sebagai <strong>pendapatan (P&amp;L)</strong>, bukan mengurangi beban CKPN, karena piutang telah diderecognized saat write-off. Tidak ada aset yang dikreditkan kembali — arus kas masuk baru.
+    </div>
+  </div>
+</div>
+
+<!-- Q3 -->
+<div class="question" id="qblock3">
+  <div class="q-header"><div class="q-num">S3</div><div>
+    <div class="q-text"><strong>SOAL 1c – Jurnal Obligasi Konversi (T5)</strong><br>Buat jurnal penerbitan obligasi konversi 1 Maret 2024. Pisahkan komponen liabilitas dan ekuitas. Sertakan alokasi biaya emisi Rp 562 juta.</div>
+    <div class="q-points">5 Poin</div>
+  </div></div>
+  <div class="answer-area">
+    <textarea id="a3" placeholder="Jurnal Dr/Cr penerbitan obligasi konversi dengan split accounting PSAK 50..."></textarea>
+    <div class="verdict" id="v3"></div>
+    <div class="key-answer" id="k3">
+      <div class="key-label">✅ KUNCI JAWABAN</div>
+      PV Liabilitas = PV kupon + PV pokok (diskonto 5,5%/semester, n=6)<br>
+      = 3.000 × 4,996 + 75.000 × 0,7252 = 14.988 + 54.390 = <strong>Rp 69.378 juta</strong><br>
+      Komponen Ekuitas = 75.000 – 69.378 = <strong>Rp 5.622 juta</strong><br>
+      Biaya emisi ke liabilitas = 562 × 92,5% = Rp 519,9 juta; ke ekuitas = Rp 42,1 juta<br><br>
+      <strong>Jurnal 1 Maret 2024:</strong><br>
+      Dr. Kas &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Rp 74.438 juta<br>
+      Dr. Diskon Obligasi (biaya emisi) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Rp 519,9 juta<br>
+      &nbsp;&nbsp;&nbsp; Cr. Utang Obligasi Konversi – Liabilitas &nbsp;Rp 69.378 juta<br>
+      &nbsp;&nbsp;&nbsp; Cr. Opsi Konversi – Ekuitas (neto) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Rp 5.579,9 juta<br><br>
+      ✔ Dasar: <strong>PSAK 50</strong> – split accounting wajib untuk compound financial instruments.
+    </div>
+  </div>
+</div>
+
+<!-- Q4 -->
+<div class="question" id="qblock4">
+  <div class="q-header"><div class="q-num">S4</div><div>
+    <div class="q-text"><strong>SOAL 1d – Sewa Kantor PSAK 73 (T7)</strong><br>Hitung PV Lease Liability dan catat RoU Asset pada 1 Juli 2024. Buat jurnal penyesuaian 31 Desember 2024 (bunga sewa &amp; penyusutan RoU).</div>
+    <div class="q-points">5 Poin</div>
+  </div></div>
+  <div class="answer-area">
+    <textarea id="a4" placeholder="Hitung PV annuity due, jurnal 1 Juli dan 31 Desember 2024..."></textarea>
+    <div class="verdict" id="v4"></div>
+    <div class="key-answer" id="k4">
+      <div class="key-label">✅ KUNCI JAWABAN</div>
+      <strong>PV Sewa (annuity due – bayar di muka):</strong><br>
+      PV = 1.200 × 1,095 × [(1 − 1/1,095⁵) / 0,095]<br>
+      = 1.200 × 1,095 × 3,840 = <strong>Rp 5.044,3 juta</strong><br><br>
+      <strong>Jurnal 1 Juli 2024:</strong><br>
+      Dr. Aset Hak-Guna (RoU) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Rp 5.044,3 juta<br>
+      &nbsp;&nbsp;&nbsp; Cr. Lease Liability &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Rp 3.844,3 juta (5.044,3 − 1.200)<br>
+      &nbsp;&nbsp;&nbsp; Cr. Kas &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Rp 1.200 juta<br><br>
+      <strong>Jurnal 31 Desember 2024 (6 bulan):</strong><br>
+      Dr. Beban Bunga Sewa &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Rp 182,6 juta<br>
+      &nbsp;&nbsp;&nbsp; Cr. Utang Bunga Sewa &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Rp 182,6 juta<br>
+      Dr. Beban Penyusutan RoU &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Rp 504,4 juta<br>
+      &nbsp;&nbsp;&nbsp; Cr. Akumulasi Penyusutan RoU &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Rp 504,4 juta
+    </div>
+  </div>
+</div>
+
+<!-- Q5 -->
+<div class="question" id="qblock5">
+  <div class="q-header"><div class="q-num">S5</div><div>
+    <div class="q-text"><strong>SOAL 1e – Imbalan Pasca Kerja (T9)</strong><br>Buat jurnal imbalan pasca kerja 2024 (service cost, interest cost, remeasurement, benefit paid). Di mana actuarial loss diakui dan mengapa?</div>
+    <div class="q-points">5 Poin</div>
+  </div></div>
+  <div class="answer-area">
+    <textarea id="a5" placeholder="Jurnal P&L dan OCI untuk imbalan pasca kerja, jelaskan alasan OCI..."></textarea>
+    <div class="verdict" id="v5"></div>
+    <div class="key-answer" id="k5">
+      <div class="key-label">✅ KUNCI JAWABAN</div>
+      <strong>Jurnal 2024 (PSAK 24 / IAS 19 Revised):</strong><br><br>
+      Dr. Beban Imbalan Kerja (P&amp;L) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Rp 1.135 juta<br>
+      &nbsp;&nbsp;&nbsp; Cr. Liabilitas Imbalan Pasca Kerja &nbsp;&nbsp;&nbsp;&nbsp; Rp 1.135 juta<br>
+      <em>(Service Cost 820 + Interest Cost 315)</em><br><br>
+      Dr. OCI – Kerugian Aktuaria &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Rp 280 juta<br>
+      &nbsp;&nbsp;&nbsp; Cr. Liabilitas Imbalan Pasca Kerja &nbsp;&nbsp;&nbsp;&nbsp; Rp 280 juta<br>
+      <em>(Actuarial Loss / Remeasurement)</em><br><br>
+      Dr. Liabilitas Imbalan Pasca Kerja &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Rp 195 juta<br>
+      &nbsp;&nbsp;&nbsp; Cr. Kas &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Rp 195 juta<br><br>
+      ✔ Actuarial loss diakui di <strong>OCI</strong> (PSAK 24 revisi – metode koridor dihapus). Remeasurement tidak di-recycle ke P&amp;L, langsung ke ekuitas.
+    </div>
+  </div>
+</div>
+
+<!-- Q6 -->
+<div class="question" id="qblock6">
+  <div class="q-header"><div class="q-num">S6</div><div>
+    <div class="q-text"><strong>SOAL 2a – CKPN Individual &amp; Kolektif (T2)</strong><br>Hitung: (1) CKPN individual NPL (outstanding – recoverable amount), (2) CKPN kolektif Stage 1 (ECL = Exposure × PD × LGD). Total CKPN yang dibutuhkan?</div>
+    <div class="q-points">8 Poin</div>
+  </div></div>
+  <div class="answer-area">
+    <textarea id="a6" placeholder="Perhitungan CKPN: 6.750 – 2.025 = ? dan 118.250 × 0,8% × 35% = ?"></textarea>
+    <div class="verdict" id="v6"></div>
+    <div class="key-answer" id="k6">
+      <div class="key-label">✅ KUNCI JAWABAN</div>
+      <strong>CKPN Individual (Stage 3 – NPL):</strong><br>
+      = 6.750 – 2.025 = <strong>Rp 4.725 juta</strong><br><br>
+      <strong>CKPN Kolektif (Stage 1 – 12-month ECL):</strong><br>
+      = 118.250 × 0,8% × 35% = 118.250 × 0,0028 = <strong>Rp 331,1 juta</strong><br><br>
+      <strong>Total CKPN Dibutuhkan = 4.725 + 331,1 = Rp 5.056,1 juta</strong><br><br>
+      Tambahan pembentukan = 5.056,1 – 3.200 (saldo awal) = <strong>Rp 1.856,1 juta</strong><br><br>
+      Dr. Beban CKPN &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Rp 1.856,1 juta<br>
+      &nbsp;&nbsp;&nbsp; Cr. CKPN Piutang &nbsp;&nbsp;Rp 1.856,1 juta
+    </div>
+  </div>
+</div>
+
+<!-- Q7 -->
+<div class="question" id="qblock7">
+  <div class="q-header"><div class="q-num">S7</div><div>
+    <div class="q-text"><strong>SOAL 2b – Rekonsiliasi CKPN</strong><br>Bandingkan saldo CKPN awal (Rp 3.200 juta) dengan CKPN yang dihitung. Berapa tambahan CKPN? Buat jurnal pembentukan tambahan.</div>
+    <div class="q-points">6 Poin</div>
+  </div></div>
+  <div class="answer-area">
+    <textarea id="a7" placeholder="Rekonsiliasi: CKPN dibutuhkan – CKPN tersedia = tambahan..."></textarea>
+    <div class="verdict" id="v7"></div>
+    <div class="key-answer" id="k7">
+      <div class="key-label">✅ KUNCI JAWABAN</div>
+      CKPN dibutuhkan: Rp 5.056 juta<br>
+      CKPN tersedia (saldo awal): Rp 3.200 juta<br>
+      <strong>Tambahan CKPN = Rp 1.856 juta</strong><br><br>
+      Dr. Beban Penyisihan Kerugian Penurunan Nilai &nbsp;&nbsp; Rp 1.856 juta<br>
+      &nbsp;&nbsp;&nbsp; Cr. Cadangan Kerugian Penurunan Nilai (CKPN) &nbsp; Rp 1.856 juta<br><br>
+      ✔ Saldo CKPN akhir = Rp 5.056 juta.
+    </div>
+  </div>
+</div>
+
+<!-- Q8 -->
+<div class="question" id="qblock8">
+  <div class="q-header"><div class="q-num">S8</div><div>
+    <div class="q-text"><strong>SOAL 2c – Three-Stage ECL Model (PSAK 71)</strong><br>Jelaskan konsep three-stage ECL model. Apa syarat transfer antar stage? Bedakan pengukuran ECL di setiap stage (12-month vs lifetime ECL).</div>
+    <div class="q-points">6 Poin</div>
+  </div></div>
+  <div class="answer-area">
+    <textarea id="a8" placeholder="Jelaskan Stage 1, 2, 3 dan syarat pindah antar stage..."></textarea>
+    <div class="verdict" id="v8"></div>
+    <div class="key-answer" id="k8">
+      <div class="key-label">✅ KUNCI JAWABAN</div>
+      <strong>Stage 1</strong> – Tidak ada peningkatan risiko kredit signifikan. ECL = <u>12-month ECL</u>.<br>
+      <strong>Stage 2</strong> – Ada SICR (Significant Increase in Credit Risk), belum default. ECL = <u>Lifetime ECL</u>. Bunga atas gross carrying amount.<br>
+      <strong>Stage 3</strong> – Credit-impaired/default (NPL). ECL = <u>Lifetime ECL</u>. Bunga atas net carrying amount (setelah CKPN).<br><br>
+      <strong>Syarat Transfer:</strong><br>
+      • Stage 1→2: SICR – tunggakan &gt;30 hari, penurunan credit score, perubahan kondisi ekonomi material.<br>
+      • Stage 2→3: Default – umumnya tunggakan &gt;90 hari atau kebangkrutan.<br>
+      • Transfer balik dimungkinkan jika kondisi membaik.<br><br>
+      ✔ Perbedaan kunci: Stage 1 hanya 12-month ECL, Stage 2 &amp; 3 menggunakan Lifetime ECL.
+    </div>
+  </div>
+</div>
+
+<!-- Q9 -->
+<div class="question" id="qblock9">
+  <div class="q-header"><div class="q-num">S9</div><div>
+    <div class="q-text"><strong>SOAL 3a – PV Komponen Liabilitas Obligasi Konversi</strong><br>Hitung PV komponen liabilitas: PV kupon semi-tahunan (6 periode, 5,5%) + PV pokok. Berapa komponen ekuitasnya?</div>
+    <div class="q-points">6 Poin</div>
+  </div></div>
+  <div class="answer-area">
+    <textarea id="a9" placeholder="Hitung PV 6 kupon Rp 3.000 juta + PV pokok Rp 75.000 juta dengan diskonto 5,5%..."></textarea>
+    <div class="verdict" id="v9"></div>
+    <div class="key-answer" id="k9">
+      <div class="key-label">✅ KUNCI JAWABAN</div>
+      Kupon/semester = 75.000 × 8%/2 = <strong>Rp 3.000 juta</strong>. Diskonto = 11%/2 = 5,5%<br><br>
+      <table style="font-size:13px;width:100%;border-collapse:collapse">
+        <tr style="background:#1F4E79;color:#fff"><th style="padding:5px">Periode</th><th>Arus Kas</th><th>Faktor 5,5%</th><th>PV</th></tr>
+        <tr><td style="padding:4px 5px">1</td><td>3.000</td><td>0,9479</td><td>2.843,7</td></tr>
+        <tr style="background:#f0f6fc"><td style="padding:4px 5px">2</td><td>3.000</td><td>0,8985</td><td>2.695,5</td></tr>
+        <tr><td style="padding:4px 5px">3</td><td>3.000</td><td>0,8516</td><td>2.554,8</td></tr>
+        <tr style="background:#f0f6fc"><td style="padding:4px 5px">4</td><td>3.000</td><td>0,8072</td><td>2.421,6</td></tr>
+        <tr><td style="padding:4px 5px">5</td><td>3.000</td><td>0,7651</td><td>2.295,3</td></tr>
+        <tr style="background:#f0f6fc"><td style="padding:4px 5px">6 (kupon+pokok)</td><td>78.000</td><td>0,7252</td><td>56.565,6</td></tr>
+        <tr style="font-weight:700;background:#e0eaf5"><td style="padding:4px 5px" colspan="3">PV Liabilitas</td><td>Rp 69.376,5 jt</td></tr>
+      </table><br>
+      <strong>Komponen Ekuitas = 75.000 – 69.376,5 = Rp 5.623,5 juta</strong>
+    </div>
+  </div>
+</div>
+
+<!-- Q10 -->
+<div class="question" id="qblock10">
+  <div class="q-header"><div class="q-num">S10</div><div>
+    <div class="q-text"><strong>SOAL 3b/c – Komponen Ekuitas &amp; Alokasi Biaya Emisi</strong><br>Tentukan nilai komponen ekuitas (residual). Alokasikan biaya emisi Rp 562 juta ke komponen liabilitas dan ekuitas secara proporsional. Berapa kas bersih yang diterima?</div>
+    <div class="q-points">8 Poin</div>
+  </div></div>
+  <div class="answer-area">
+    <textarea id="a10" placeholder="Ekuitas = 75.000 - PV liabilitas. Alokasi biaya: liabilitas = 562 × (PV liab/75.000)..."></textarea>
+    <div class="verdict" id="v10"></div>
+    <div class="key-answer" id="k10">
+      <div class="key-label">✅ KUNCI JAWABAN</div>
+      <strong>Komponen Ekuitas = 75.000 – 69.376,5 = Rp 5.623,5 juta</strong><br><br>
+      <strong>Alokasi Biaya Emisi Rp 562 juta:</strong><br>
+      • Porsi liabilitas = 562 × (69.376,5/75.000) = 562 × 92,5% = <strong>Rp 519,9 juta</strong><br>
+      &nbsp;&nbsp;→ Mengurangi nilai liabilitas, diamortisasi via EIM<br>
+      • Porsi ekuitas = 562 × 7,5% = <strong>Rp 42,1 juta</strong><br>
+      &nbsp;&nbsp;→ Mengurangi komponen ekuitas langsung, tidak diamortisasi<br><br>
+      Liabilitas neto = 69.376,5 – 519,9 = Rp 68.856,6 juta<br>
+      Ekuitas neto = 5.623,5 – 42,1 = Rp 5.581,4 juta<br>
+      <strong>Kas diterima = 75.000 – 562 = Rp 74.438 juta ✔</strong>
+    </div>
+  </div>
+</div>
+
+<!-- Q11 -->
+<div class="question" id="qblock11">
+  <div class="q-header"><div class="q-num">S11</div><div>
+    <div class="q-text"><strong>SOAL 3d – Tabel Amortisasi EIM (4 Periode)</strong><br>Buat tabel amortisasi obligasi untuk 4 periode pertama (2 tahun). Kolom: Periode | Saldo Awal | Bunga Efektif 5,5% | Kupon | Amortisasi Diskonto | Saldo Akhir.</div>
+    <div class="q-points">6 Poin</div>
+  </div></div>
+  <div class="answer-area">
+    <textarea id="a11" placeholder="Saldo awal periode 1 = Rp 68.856,6 juta. Bunga efektif = saldo × 5,5%..."></textarea>
+    <div class="verdict" id="v11"></div>
+    <div class="key-answer" id="k11">
+      <div class="key-label">✅ KUNCI JAWABAN</div>
+      Saldo awal = Rp 68.856,6 juta | Efektif 5,5%/semester | Kupon Rp 3.000 juta
+      <table style="font-size:12px;width:100%;border-collapse:collapse;margin-top:8px">
+        <tr style="background:#1F4E79;color:#fff"><th style="padding:5px">Periode</th><th>Saldo Awal</th><th>Bunga 5,5%</th><th>Kupon</th><th>Amortisasi</th><th>Saldo Akhir</th></tr>
+        <tr><td style="padding:4px 5px">1</td><td>68.856,6</td><td>3.787,1</td><td>3.000</td><td>787,1</td><td>69.643,7</td></tr>
+        <tr style="background:#f0f6fc"><td style="padding:4px 5px">2</td><td>69.643,7</td><td>3.830,4</td><td>3.000</td><td>830,4</td><td>70.474,1</td></tr>
+        <tr><td style="padding:4px 5px">3</td><td>70.474,1</td><td>3.876,1</td><td>3.000</td><td>876,1</td><td>71.350,2</td></tr>
+        <tr style="background:#f0f6fc"><td style="padding:4px 5px">4</td><td>71.350,2</td><td>3.924,3</td><td>3.000</td><td>924,3</td><td>72.274,5</td></tr>
+      </table><br>
+      ✔ Saldo akhir periode 6 mendekati Rp 75.000 juta (nilai nominal).
+    </div>
+  </div>
+</div>
+
+<!-- Q12 -->
+<div class="question" id="qblock12">
+  <div class="q-header"><div class="q-num">S12</div><div>
+    <div class="q-text"><strong>SOAL 4a – Tabel Amortisasi Sewa &amp; Penyusutan RoU</strong><br>Hitung PV Lease Liability (annuity due 9,5%), buat tabel amortisasi 3 periode, dan hitung penyusutan RoU untuk Juli–Desember 2024.</div>
+    <div class="q-points">8 Poin</div>
+  </div></div>
+  <div class="answer-area">
+    <textarea id="a12" placeholder="PV = 1.200 × 1,095 × [...]. Tabel: Saldo Awal | Bayar | Bunga | Pokok | Saldo Akhir..."></textarea>
+    <div class="verdict" id="v12"></div>
+    <div class="key-answer" id="k12">
+      <div class="key-label">✅ KUNCI JAWABAN</div>
+      <strong>PV Sewa (annuity due):</strong><br>
+      = 1.200 × 1,095 × [(1−1/1,095⁵)/0,095] = 1.200 × 1,095 × 3,840 = <strong>Rp 5.044,3 juta</strong><br><br>
+      <table style="font-size:12px;width:100%;border-collapse:collapse;margin-top:8px">
+        <tr style="background:#1F4E79;color:#fff"><th style="padding:5px">Thn</th><th>Saldo Awal</th><th>Bayar (Awal)</th><th>Bunga 9,5%</th><th>Pokok</th><th>Saldo Akhir</th></tr>
+        <tr><td style="padding:4px 5px">1</td><td>5.044,3</td><td>1.200</td><td>364,7*</td><td>835,3</td><td>3.844,3*</td></tr>
+        <tr style="background:#f0f6fc"><td style="padding:4px 5px">2</td><td>3.844,3</td><td>1.200</td><td>365,2</td><td>834,8</td><td>3.009,5</td></tr>
+        <tr><td style="padding:4px 5px">3</td><td>3.009,5</td><td>1.200</td><td>285,9</td><td>914,1</td><td>2.095,4</td></tr>
+      </table>
+      *Bayar di muka: saldo setelah bayar = 3.844,3, baru dihitung bunga akhir tahun.<br><br>
+      <strong>Penyusutan RoU (Jul–Des 2024 = 6 bulan):</strong><br>
+      = 5.044,3 / 5 tahun × 6/12 = <strong>Rp 504,4 juta</strong>
+    </div>
+  </div>
+</div>
+
+<!-- Q13 -->
+<div class="question" id="qblock13">
+  <div class="q-header"><div class="q-num">S13</div><div>
+    <div class="q-text"><strong>SOAL 4b – Beban ESOP &amp; Klasifikasi (T8)</strong><br>Hitung beban kompensasi ESOP 2024 dengan memperhitungkan forfeiture 12%. Klasifikasikan: equity-settled atau cash-settled? Apa implikasi remeasurement-nya?</div>
+    <div class="q-points">7 Poin</div>
+  </div></div>
+  <div class="answer-area">
+    <textarea id="a13" placeholder="Expected vest = 50 × (1 - 12%) = 44 karyawan. Beban = (44 × 1.000 × 15.500) / 3..."></textarea>
+    <div class="verdict" id="v13"></div>
+    <div class="key-answer" id="k13">
+      <div class="key-label">✅ KUNCI JAWABAN</div>
+      Expected vest = 50 × (1 – 12%) = <strong>44 karyawan</strong><br>
+      Total nilai opsi = 44 × 1.000 × Rp 15.500 = Rp 682.000.000 = <strong>Rp 682 juta</strong><br>
+      Beban per tahun (vesting 3 tahun cliff) = 682 / 3 = <strong>Rp 227,3 juta</strong><br><br>
+      <strong>Jurnal 31 Des 2024:</strong><br>
+      Dr. Beban Kompensasi – ESOP &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Rp 227,3 juta<br>
+      &nbsp;&nbsp;&nbsp; Cr. Tambahan Modal Disetor – ESOP &nbsp;&nbsp; Rp 227,3 juta<br><br>
+      ✔ Diklasifikasikan <strong>equity-settled</strong> (PSAK 53) karena karyawan menerima instrumen ekuitas. Konsekuensi: nilai wajar opsi <strong>TIDAK di-remeasure</strong> setelah grant date. Berbeda dengan cash-settled yang di-remeasure setiap tanggal pelaporan.
+    </div>
+  </div>
+</div>
+
+<!-- Q14 -->
+<div class="question" id="qblock14">
+  <div class="q-header"><div class="q-num">S14</div><div>
+    <div class="q-text"><strong>SOAL 5 – Rekonsiliasi Pajak &amp; PPh Kini (T10)</strong><br>Buat rekonsiliasi laba komersial ke laba fiskal. Hitung PPh kini (tarif umum 22% dan PPh final 15%). Hitung posisi DTA akhir tahun.</div>
+    <div class="q-points">7 Poin</div>
+  </div></div>
+  <div class="answer-area">
+    <textarea id="a14" placeholder="PKP = 28.750 + 3.200 + 625 + 480 + 387 - 2.400 = ? PPh = PKP × 22%..."></textarea>
+    <div class="verdict" id="v14"></div>
+    <div class="key-answer" id="k14">
+      <div class="key-label">✅ KUNCI JAWABAN</div>
+      <table style="font-size:13px;width:100%;border-collapse:collapse">
+        <tr style="background:#1F4E79;color:#fff"><th style="padding:5px">Rekonsiliasi</th><th>Rp juta</th></tr>
+        <tr><td style="padding:4px 5px">Laba sebelum pajak komersial</td><td>28.750</td></tr>
+        <tr style="background:#f0f6fc"><td style="padding:4px 5px">(+) CKPN belum deductible (temporer)</td><td>+3.200</td></tr>
+        <tr><td style="padding:4px 5px">(+) Imbalan pasca kerja (temporer)</td><td>+625</td></tr>
+        <tr style="background:#f0f6fc"><td style="padding:4px 5px">(+) Sewa PSAK 73 vs fiskal (temporer)</td><td>+480</td></tr>
+        <tr><td style="padding:4px 5px">(+) Beban ESOP tidak deductible (permanen)</td><td>+387</td></tr>
+        <tr style="background:#f0f6fc"><td style="padding:4px 5px">(−) Pendapatan bunga PPh final (exclude)</td><td>(2.400)</td></tr>
+        <tr style="font-weight:700;background:#e0eaf5"><td style="padding:4px 5px">PKP tarif umum</td><td>31.042</td></tr>
+        <tr><td style="padding:4px 5px">PPh kini 22% × 31.042</td><td>6.829</td></tr>
+        <tr style="background:#f0f6fc"><td style="padding:4px 5px">PPh final bunga 15% × 2.400</td><td>360</td></tr>
+        <tr style="font-weight:700;background:#e0eaf5"><td style="padding:4px 5px">Total Beban Pajak Kini</td><td>7.189</td></tr>
+      </table><br>
+      DTA baru = (3.200+625+480) × 22% = <strong>Rp 947 juta</strong><br>
+      DTA akhir = 1.850 + 947 = <strong>Rp 2.797 juta</strong>
+    </div>
+  </div>
+</div>
+
+<!-- Q15 -->
+<div class="question" id="qblock15">
+  <div class="q-header"><div class="q-num">S15</div><div>
+    <div class="q-text"><strong>SOAL 6a – Analisis Rasio Keuangan</strong><br>Hitung: (a) NPL Ratio, (b) CKPN Coverage Ratio, (c) Debt-to-Equity Ratio (estimasi), (d) Return on Assets.</div>
+    <div class="q-points">4 Poin</div>
+  </div></div>
+  <div class="answer-area">
+    <textarea id="a15" placeholder="NPL Ratio = NPL/Total pinjaman. Coverage = CKPN/NPL. RoA = Laba/Total Aset..."></textarea>
+    <div class="verdict" id="v15"></div>
+    <div class="key-answer" id="k15">
+      <div class="key-label">✅ KUNCI JAWABAN</div>
+      <strong>(a) NPL Ratio</strong> = 6.750 / (125.000+28.500) = 6.750 / 153.500 = <strong>4,40%</strong><br>
+      <strong>(b) CKPN Coverage</strong> = 5.056 / 6.750 = <strong>74,9%</strong><br>
+      <strong>(c) DER</strong> = Total Liabilitas / Ekuitas ≈ 172.000 / 126.000 ≈ <strong>~1,37x</strong><br>
+      <strong>(d) RoA</strong> = 28.750 / 298.000 = <strong>9,65%</strong><br><br>
+      ✔ NPL 4,4% masih di batas OJK (≤5%). Coverage 75% perlu ditingkatkan. RoA 9,65% tergolong baik untuk LKNB.
+    </div>
+  </div>
+</div>
+
+<!-- Q16 -->
+<div class="question" id="qblock16">
+  <div class="q-header"><div class="q-num">S16</div><div>
+    <div class="q-text"><strong>SOAL 6b/c – Pengungkapan CaLK &amp; Derecognition EBA</strong><br>(b) Sebutkan 5 pengungkapan wajib CaLK terkait instrumen keuangan (PSAK 60). (c) Jelaskan syarat derecognition PSAK 71 untuk penjualan portofolio BNPL ke SPV/EBA.</div>
+    <div class="q-points">6 Poin</div>
+  </div></div>
+  <div class="answer-area">
+    <textarea id="a16" placeholder="5 pengungkapan PSAK 60 dan syarat derecognition (transfer risiko & manfaat vs continuing involvement)..."></textarea>
+    <div class="verdict" id="v16"></div>
+    <div class="key-answer" id="k16">
+      <div class="key-label">✅ KUNCI JAWABAN</div>
+      <strong>(b) Pengungkapan Wajib PSAK 60 (IFRS 7):</strong><br>
+      1. Nilai tercatat instrumen keuangan per kategori (amortized cost, FVTPL, FVTOCI)<br>
+      2. Analisis sensitivitas risiko pasar (suku bunga, kurs)<br>
+      3. Tabel jatuh tempo likuiditas (maturity analysis)<br>
+      4. Rekonsiliasi CKPN (saldo awal → pembentukan → write-off → recovery → saldo akhir)<br>
+      5. Fair value hierarchy (Level 1/2/3) untuk instrumen yang diukur nilai wajar<br>
+      6. Pengungkapan lindung nilai: jenis, notional, nilai wajar, efektivitas<br>
+      7. Konsentrasi risiko kredit dan kualitas kredit per staging<br><br>
+      <strong>(c) Derecognition EBA – PSAK 71:</strong><br>
+      Derecognized jika: ① hak kontraktual atas arus kas berakhir, ATAU ② hak dialihkan DAN seluruh risiko &amp; manfaat ditransfer secara substansial ke SPV.<br><br>
+      Jika ada jaminan first-loss atau credit enhancement → berlaku <u>continuing involvement</u>: aset tidak di-derecognized penuh, hanya porsi keterlibatan yang tersisa. Perseroan harus menilai apakah strukturnya <strong>true sale</strong> atau synthetic transfer.
+    </div>
+  </div>
+</div>
+
+<div class="btn-group" id="actionButtons">
+  <button class="btn btn-success" onclick="checkAnswers()" id="btnCheck">✔ Cek Jawaban &amp; Kumpulkan</button>
+</div>
+
+<div class="score-panel" id="scorePanel">
+  <div style="font-size:13px;color:#5a7a99;margin-bottom:8px;text-transform:uppercase;letter-spacing:1px">Hasil Ujian</div>
+  <div class="score-big" id="scoreBig">–</div>
+  <div class="score-sub" id="scoreGrade">–</div>
+  <div class="score-label" id="scoreDesc">–</div>
+  <div class="score-bar-wrap">
+    <div class="bar-label"><span>Nilai</span><span id="scorePct">0%</span></div>
+    <div class="score-bar"><div class="score-bar-fill" id="scoreBarFill" style="width:0%"></div></div>
+  </div>
+  <div class="score-grid">
+    <div class="score-item"><div class="s-val" id="sCorrect">0</div><div class="s-lbl">Benar</div></div>
+    <div class="score-item"><div class="s-val" id="sPartial">0</div><div class="s-lbl">Parsial</div></div>
+    <div class="score-item"><div class="s-val" id="sWrong">0</div><div class="s-lbl">Salah/Kosong</div></div>
+    <div class="score-item"><div class="s-val" id="sTime">–</div><div class="s-lbl">Waktu</div></div>
+  </div>
+  <div style="margin-top:24px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+    <button class="btn btn-pdf" onclick="savePDF()">⬇ Simpan sebagai PDF</button>
+  </div>
+</div>
+
+</div><!-- examContent -->
+</div><!-- app -->
+
+<script>
+const STORAGE_KEY = 'ddn_exam_2024_v5';
+let timerInterval = null;
+let secondsLeft = 5400;
+let examStarted = false;
+let examFinished = false;
+let startTime = null;
+
+// ─── KEYWORD RUBRICS ───────────────────────────────────────────────
+// Each entry: { required: [...], partial: [...], points }
+// required  = all must match for "correct"
+// partial   = at least 2 must match for "partial"
+const RUBRICS = {
+  a1: { points:5,
+    required: ['escrow','28.500','lender p2p','pinjaman yang diberikan','provisi','427','psak 71','psak 72','liabilitas','eim'],
+    partial:  ['escrow','28.500','provisi','liabilitas','pinjaman'] },
+  a2: { points:5,
+    required: ['3.780','420','4.200','piutang bnpl','pendapatan recovery','680','kas','p&l','diderecognized'],
+    partial:  ['3.780','write-off','4.200','recovery','pendapatan','680'] },
+  a3: { points:5,
+    required: ['69.37','5.62','74.438','psak 50','split','519','42','ekuitas','liabilitas','diskon'],
+    partial:  ['69','5.6','split','psak 50','ekuitas','liabilitas'] },
+  a4: { points:5,
+    required: ['5.044','3.844','182','504','rou','lease liability','9,5','psak 73'],
+    partial:  ['5.044','3.844','rou','lease','9,5','penyusutan'] },
+  a5: { points:5,
+    required: ['1.135','820','315','280','oci','195','psak 24','remeasurement','tidak di-recycle'],
+    partial:  ['1.135','280','oci','psak 24','remeasurement','actuarial'] },
+  a6: { points:8,
+    required: ['4.725','331','5.056','1.856','0,8%','35%','118.250','2.025'],
+    partial:  ['4.725','331','5.056','1.856','118.250'] },
+  a7: { points:6,
+    required: ['5.056','3.200','1.856','beban penyisihan','ckpn'],
+    partial:  ['5.056','1.856','ckpn','beban'] },
+  a8: { points:6,
+    required: ['stage 1','stage 2','stage 3','12-month','lifetime','sicr','30 hari','90 hari'],
+    partial:  ['stage 1','stage 2','12-month','lifetime','sicr'] },
+  a9: { points:6,
+    required: ['69.376','5.623','3.000','5,5%','0,7252','56.565'],
+    partial:  ['69.3','5.6','3.000','5,5%','0,725'] },
+  a10: { points:8,
+    required: ['5.623','519','42,1','68.856','5.581','74.438','proporsional'],
+    partial:  ['5.623','519','42','68.856','74.438'] },
+  a11: { points:6,
+    required: ['68.856','3.787','69.643','3.830','70.474','3.876','71.350','3.924','72.274'],
+    partial:  ['68.856','3.787','69.643','3.830','70.474'] },
+  a12: { points:8,
+    required: ['5.044','3.844','504','364','365','285','annuity due'],
+    partial:  ['5.044','3.844','504','9,5%','penyusutan'] },
+  a13: { points:7,
+    required: ['44','682','227','equity-settled','tidak di-remeasure','psak 53'],
+    partial:  ['44','227','equity-settled','psak 53','682'] },
+  a14: { points:7,
+    required: ['31.042','6.829','360','7.189','947','2.797','temporer','permanen'],
+    partial:  ['31.042','6.829','947','2.797','temporer'] },
+  a15: { points:4,
+    required: ['4,40','74,9','9,65','npl ratio','coverage','roa'],
+    partial:  ['4,4','74','9,6','npl','coverage'] },
+  a16: { points:6,
+    required: ['fair value hierarchy','maturity','ckpn','derecognized','true sale','continuing involvement','psak 60','psak 71'],
+    partial:  ['fair value','maturity','derecognized','true sale','psak 60'] },
+};
+
+const TOTAL_POINTS = Object.values(RUBRICS).reduce((s,r) => s + r.points, 0);
+
+function normalize(str) {
+  return (str || '').toLowerCase()
+    .replace(/rp\s*/g,'').replace(/\.000/g,'000')
+    .replace(/[,]/g,',').replace(/\s+/g,' ');
+}
+
+function scoreAnswer(id, val) {
+  const r = RUBRICS[id];
+  if (!r) return { verdict:'wrong', earned:0 };
+  const n = normalize(val);
+  const reqHits = r.required.filter(k => n.includes(k.toLowerCase()));
+  const reqPct  = reqHits.length / r.required.length;
+  const parHits = r.partial.filter(k => n.includes(k.toLowerCase()));
+  const parPct  = parHits.length / r.partial.length;
+
+  if (val.trim().length < 15) return { verdict:'wrong', earned:0 };
+  if (reqPct >= 0.7)  return { verdict:'correct',  earned: r.points };
+  if (parPct >= 0.4)  return { verdict:'partial',  earned: Math.round(r.points * 0.5) };
+  return { verdict:'wrong', earned:0 };
+}
+
+function getTodayStr() {
+  return new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+}
+function loadData() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY)); } catch(e) { return null; }
+}
+function saveData(obj) {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(obj)); } catch(e) {}
+}
+
+function init() {
+  document.getElementById('f_tanggal').value = getTodayStr();
+  const saved = loadData();
+  if (saved && saved.finished) showLockedState(saved);
+}
+
+function showLockedState(saved) {
+  document.getElementById('lockedNotice').classList.add('show');
+  ['f_nama','f_nim','f_prodi','f_kelas','f_dosen'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el && saved.identity) {
+      const map = {f_nama:'nama',f_nim:'nim',f_prodi:'prodi',f_kelas:'kelas',f_dosen:'dosen'};
+      el.value = saved.identity[map[id]] || '';
+      el.disabled = true;
+    }
+  });
+  document.querySelector('#identityCard .btn-group').innerHTML =
+    '<div class="infobox danger">🔒 Anda sudah mengumpulkan ujian ini. Tidak dapat mengerjakan ulang.</div>';
+  document.getElementById('examContent').style.display = 'block';
+  document.getElementById('timerBar').style.display = 'flex';
+  if (saved.answers) {
+    for (let i = 1; i <= 16; i++) {
+      const el = document.getElementById('a'+i);
+      if (el && saved.answers['a'+i]) el.value = saved.answers['a'+i];
+    }
+  }
+  finishExam(true, saved);
+}
+
+function startExam() {
+  const fields = ['f_nama','f_nim','f_prodi','f_kelas','f_dosen'];
+  if (fields.some(id => !document.getElementById(id).value.trim())) {
+    alert('Mohon lengkapi semua data identitas terlebih dahulu!'); return;
+  }
+  if (loadData()?.finished) { alert('Anda sudah mengerjakan ujian ini.'); return; }
+  fields.forEach(id => document.getElementById(id).disabled = true);
+  document.querySelector('#identityCard .btn-group').innerHTML =
+    '<div class="infobox success">✅ Identitas tersimpan. Ujian dimulai.</div>';
+  startTime = new Date();
+  document.getElementById('examContent').style.display = 'block';
+  document.getElementById('timerBar').style.display = 'flex';
+  examStarted = true;
+  startTimer();
+  const id = document.getElementById;
+  saveData({
+    identity:{nama:id('f_nama').value,nim:id('f_nim').value,prodi:id('f_prodi').value,kelas:id('f_kelas').value,dosen:id('f_dosen').value},
+    started: startTime.toISOString(), finished:false, answers:{}
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function startTimer() {
+  updateTimerDisplay();
+  timerInterval = setInterval(() => {
+    secondsLeft = Math.max(0, secondsLeft - 1);
+    updateTimerDisplay();
+    if (secondsLeft % 10 === 0) autoSave();
+    if (secondsLeft === 0) { clearInterval(timerInterval); alert('⏰ Waktu habis! Jawaban tersimpan otomatis.'); finishExam(false,null); }
+  }, 1000);
+}
+
+function updateTimerDisplay() {
+  const m = Math.floor(secondsLeft/60), s = secondsLeft%60;
+  const disp = document.getElementById('timerDisplay');
+  disp.textContent = String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
+  disp.className = 't-time' + (secondsLeft<=300?' t-danger':secondsLeft<=900?' t-warn':'');
+  const pct = secondsLeft/5400*100;
+  document.getElementById('timerFill').style.width = pct+'%';
+  document.getElementById('timerFill').style.background = secondsLeft<=300?'#FF6B6B':secondsLeft<=900?'#FFD700':'#4FC3F7';
+  updateProgress();
+}
+
+function updateProgress() {
+  let filled = 0, liveEarned = 0;
+  for (let i = 1; i <= 16; i++) {
+    const val = (document.getElementById('a'+i)||{}).value||'';
+    if (val.trim().length > 10) { filled++; liveEarned += scoreAnswer('a'+i, val).earned; }
+  }
+  document.getElementById('progressText').textContent = filled + ' / 16 soal diisi';
+  document.getElementById('progressFill').style.width = (filled/16*100)+'%';
+  document.getElementById('liveScore').textContent = liveEarned + ' / ' + TOTAL_POINTS;
+}
+
+document.addEventListener('input', e => { if (e.target.tagName === 'TEXTAREA' && examStarted && !examFinished) updateProgress(); });
+
+function getAnswers() {
+  const ans = {};
+  for (let i = 1; i <= 16; i++) ans['a'+i] = (document.getElementById('a'+i)||{}).value||'';
+  return ans;
+}
+
+function autoSave() {
+  const saved = loadData();
+  if (!saved || saved.finished) return;
+  const elapsed = Math.floor((new Date() - new Date(saved.started)) / 1000);
+  saveData({...saved, answers:getAnswers(), elapsed});
+}
+
+function checkAnswers() {
+  if (!examStarted) return;
+  const answers = getAnswers();
+  const filled = Object.values(answers).filter(v => v.trim().length > 0).length;
+  if (filled < 8) {
+    if (!confirm('Anda baru mengisi ' + filled + ' dari 16 soal. Yakin ingin mengumpulkan?')) return;
+  } else {
+    if (!confirm('Yakin ingin mengumpulkan? Jawaban tidak dapat diubah setelah dikumpulkan.')) return;
+  }
+  clearInterval(timerInterval);
+  finishExam(false, null);
+}
+
+function finishExam(fromSaved, savedObj) {
+  examFinished = true;
+  const answers = fromSaved && savedObj ? savedObj.answers : getAnswers();
+
+  let totalEarned = 0, nCorrect = 0, nPartial = 0, nWrong = 0;
+
+  for (let i = 1; i <= 16; i++) {
+    const ta = document.getElementById('a'+i);
+    const verdict = document.getElementById('v'+i);
+    const key = document.getElementById('k'+i);
+    const val = answers['a'+i] || '';
+
+    const result = scoreAnswer('a'+i, val);
+    totalEarned += result.earned;
+
+    if (ta) {
+      ta.disabled = true;
+      ta.className = ta.className.replace(/ans-\w+/g,'');
+      ta.classList.add(result.verdict === 'correct' ? 'ans-correct' : result.verdict === 'partial' ? 'ans-partial' : 'ans-wrong');
+    }
+
+    if (verdict) {
+      verdict.className = 'verdict show ' + (result.verdict === 'correct' ? 'v-correct' : result.verdict === 'partial' ? 'v-partial' : 'v-wrong');
+      const icon   = result.verdict === 'correct' ? '✅' : result.verdict === 'partial' ? '⚠️' : '❌';
+      const label  = result.verdict === 'correct' ? 'Jawaban Benar' : result.verdict === 'partial' ? 'Jawaban Parsial – beberapa poin kunci kurang lengkap' : (val.trim().length < 15 ? 'Tidak dijawab' : 'Jawaban Kurang Tepat – lihat kunci di bawah');
+      const earned = result.verdict === 'correct' ? RUBRICS['a'+i].points : result.verdict === 'partial' ? Math.round(RUBRICS['a'+i].points*0.5) : 0;
+      verdict.innerHTML = icon + ' ' + label + ' <span style="margin-left:auto;font-size:12px;opacity:.8">Nilai: ' + earned + '/' + RUBRICS['a'+i].points + '</span>';
+    }
+
+    if (key) key.classList.add('show');
+
+    if (result.verdict === 'correct') nCorrect++;
+    else if (result.verdict === 'partial') nPartial++;
+    else nWrong++;
+  }
+
+  const elapsed = fromSaved && savedObj?.elapsed ? savedObj.elapsed : Math.floor((new Date() - startTime)/1000);
+  const em = Math.floor(elapsed/60), es = elapsed%60;
+  const pct = Math.round(totalEarned/TOTAL_POINTS*100);
+
+  const grade = pct>=90?'A':pct>=80?'B':pct>=70?'C':pct>=60?'D':'E';
+  const gradeColor = pct>=70?'#16A34A':pct>=60?'#F59E0B':'#DC2626';
+  const desc = pct>=85?'Sangat Baik – Penguasaan materi fintech akuntansi sangat baik!':
+               pct>=70?'Baik – Sebagian besar konsep dikuasai dengan tepat.':
+               pct>=60?'Cukup – Beberapa konsep perlu diperdalam.':
+               'Perlu Perbaikan – Review kembali materi PSAK terkait.';
+
+  document.getElementById('scoreBig').textContent = totalEarned + '/' + TOTAL_POINTS;
+  document.getElementById('scoreGrade').textContent = 'Nilai: ' + grade + ' (' + pct + '%)';
+  document.getElementById('scoreGrade').style.color = gradeColor;
+  document.getElementById('scoreDesc').textContent = desc;
+  document.getElementById('scorePct').textContent = pct + '%';
+  document.getElementById('scoreBarFill').style.width = pct + '%';
+  document.getElementById('scoreBarFill').style.background = gradeColor;
+  document.getElementById('sCorrect').textContent = nCorrect;
+  document.getElementById('sPartial').textContent = nPartial;
+  document.getElementById('sWrong').textContent = nWrong;
+  document.getElementById('sTime').textContent = String(em).padStart(2,'0') + ':' + String(es).padStart(2,'0');
+  document.getElementById('scorePanel').classList.add('show');
+
+  document.getElementById('timerBar').style.background = gradeColor;
+  document.getElementById('timerDisplay').textContent = 'SELESAI';
+  document.getElementById('liveScore').textContent = totalEarned + '/' + TOTAL_POINTS;
+
+  const btnCheck = document.getElementById('btnCheck');
+  if (btnCheck) { btnCheck.disabled = true; btnCheck.textContent = '✔ Sudah Dikumpulkan'; }
+
+  const saved = loadData();
+  saveData({...saved, finished:true, elapsed, answers, score:{earned:totalEarned,total:TOTAL_POINTS,pct,grade,nCorrect,nPartial,nWrong}});
+  document.getElementById('scorePanel').scrollIntoView({behavior:'smooth'});
+}
+
+async function savePDF() {
+  const btn = document.querySelector('.btn-pdf');
+  btn.disabled = true; btn.textContent = '⏳ Menyiapkan PDF...';
+  try {
+    const saved = loadData();
+    const identity = saved?.identity || {};
+    const answers  = saved?.answers  || {};
+    const scoreData= saved?.score    || {};
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF({orientation:'portrait',unit:'mm',format:'a4'});
+    const margin = 18, cw = 210 - margin*2;
+    let y = 18;
+    const nl = (h) => { if (y+h > 275) { doc.addPage(); y = 18; } };
+    doc.setFillColor(31,78,121); doc.rect(0,0,210,38,'F');
+    doc.setTextColor(255,255,255);
+    doc.setFontSize(13); doc.setFont('helvetica','bold');
+    doc.text('STUDI KASUS AKUNTANSI FINTECH', 105, 14, {align:'center'});
+    doc.setFontSize(10); doc.setFont('helvetica','normal');
+    doc.text('PT. Dana Digital Nusantara | LKNB | Tahun Buku 2024', 105, 22, {align:'center'});
+    doc.setFontSize(9);
+    doc.text('Nilai: ' + (scoreData.earned||'–') + '/' + (scoreData.total||100) + ' | Grade: ' + (scoreData.grade||'–') + ' (' + (scoreData.pct||0) + '%)', 105, 30, {align:'center'});
+    y = 48;
+    doc.setTextColor(0,0,0);
+    doc.setFontSize(10); doc.setFont('helvetica','bold'); doc.text('IDENTITAS MAHASISWA', margin, y); y+=6;
+    doc.setFontSize(9); doc.setFont('helvetica','normal');
+    [['Nama',identity.nama],['NIM',identity.nim],['Prodi',identity.prodi],['Kelas',identity.kelas],['Dosen',identity.dosen],['Tanggal',getTodayStr()]].forEach(([k,v])=>{
+      nl(7); doc.setFont('helvetica','bold'); doc.text(k+':',margin,y); doc.setFont('helvetica','normal'); doc.text(String(v||'–'),margin+32,y); y+=6;
+    });
+    y+=4;
+
+    const qTitles = ['1a – Jurnal Escrow P2P','1b – Write-off & Recovery','1c – Obligasi Konversi','1d – Sewa PSAK 73','1e – Imbalan Pasca Kerja','2a – CKPN Individal & Kolektif','2b – Rekonsiliasi CKPN','2c – Three-Stage ECL','3a – PV Liabilitas Obligasi','3b/c – Ekuitas & Biaya Emisi','3d – Tabel Amortisasi EIM','4a – Sewa & RoU','4b – ESOP','5 – Rekonsiliasi Pajak','6a – Rasio Keuangan','6b/c – Pengungkapan & EBA'];
+    const verdictLabels = {correct:'✅ BENAR', partial:'⚠️ PARSIAL', wrong:'❌ KURANG TEPAT'};
+
+    for (let i = 1; i <= 16; i++) {
+      nl(18);
+      doc.setFillColor(240,246,252); doc.rect(margin, y-4, cw, 10, 'F');
+      doc.setFontSize(9); doc.setFont('helvetica','bold'); doc.setTextColor(31,78,121);
+      const pts = RUBRICS['a'+i].points;
+      doc.text('SOAL ' + qTitles[i-1] + ' [' + pts + ' poin]', margin+2, y+2);
+      y += 10;
+      doc.setFontSize(8.5); doc.setFont('helvetica','normal'); doc.setTextColor(0,0,0);
+      const val = answers['a'+i] || '';
+      const result = scoreAnswer('a'+i, val);
+      const vLabel = verdictLabels[result.verdict] || '❌ TIDAK DIJAWAB';
+      const vColor = result.verdict==='correct'?[21,128,61]:result.verdict==='partial'?[120,53,15]:[153,27,27];
+      doc.setTextColor(...vColor); doc.setFont('helvetica','bold');
+      doc.text(vLabel + ' — ' + result.earned + '/' + pts + ' poin', margin+2, y+1);
+      y += 6;
+      doc.setTextColor(0,0,0); doc.setFont('helvetica','normal');
+      const lines = doc.splitTextToSize(val||'(Tidak dijawab)', cw-4);
+      const bh = lines.length*4.5+6;
+      nl(bh);
+      doc.setDrawColor(200,215,230); doc.rect(margin,y,cw,bh);
+      lines.forEach((ln,li)=>{ doc.text(ln, margin+2, y+5+li*4.5); });
+      y += bh + 6;
+    }
+    nl(20);
+    doc.setFillColor(240,246,252); doc.rect(margin,y,cw,18,'F');
+    doc.setFontSize(11); doc.setFont('helvetica','bold'); doc.setTextColor(31,78,121);
+    doc.text('REKAPITULASI NILAI', 105, y+7, {align:'center'});
+    doc.setFontSize(10);
+    doc.text('Total: ' + (scoreData.earned||'–') + '/' + (scoreData.total||100) + ' | Benar: ' + (scoreData.nCorrect||0) + ' | Parsial: ' + (scoreData.nPartial||0) + ' | Salah: ' + (scoreData.nWrong||0), 105, y+14, {align:'center'});
+
+    const pc = doc.internal.getNumberOfPages();
+    for (let p=1;p<=pc;p++){
+      doc.setPage(p); doc.setFontSize(7); doc.setTextColor(150,150,150); doc.setFont('helvetica','normal');
+      doc.text('Hal '+p+'/'+pc+' | PT. Dana Digital Nusantara – Studi Kasus Akuntansi 2024 | NIM: '+(identity.nim||'–'), 105, 290, {align:'center'});
+    }
+    doc.save('Studi_Kasus_' + (identity.nim||'mahasiswa') + '.pdf');
+    btn.textContent = '✅ PDF Tersimpan!'; btn.style.background = '#16A34A';
+  } catch(err) {
+    console.error(err);
+    btn.disabled = false; btn.textContent = '⬇ Simpan sebagai PDF';
+    alert('Gagal: ' + err.message);
+  }
+}
+
+window.onload = init;
+</script>
+</body>
+</html>
